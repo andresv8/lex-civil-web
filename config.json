@@ -1,0 +1,309 @@
+{
+  "app_name": "LEX CIVIL AR",
+  "version": "1.0.0",
+  "host": "127.0.0.1",
+  "port": 8768,
+  "strict_read_only_sources": true,
+  "source_folders": [
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\04_Civil_y_Procesal_Civil",
+      "label": "Civil y Procesal Civil",
+      "default_category": "doctrina",
+      "priority": 1,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\05_Danos_y_Perjuicios",
+      "label": "Daños y Perjuicios",
+      "default_category": "doctrina",
+      "priority": 1,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\06_Familia",
+      "label": "Derecho de Familia",
+      "default_category": "doctrina",
+      "priority": 1,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\07_Sucesiones",
+      "label": "Sucesiones",
+      "default_category": "doctrina",
+      "priority": 1,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\16_Seguros",
+      "label": "Seguros",
+      "default_category": "doctrina",
+      "priority": 1,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\09_Derecho_del_Consumidor",
+      "label": "Derecho del Consumidor (09)",
+      "default_category": "doctrina",
+      "priority": 1,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\Consumidor",
+      "label": "Consumidor",
+      "default_category": "doctrina",
+      "priority": 1,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\Modelos de Escritos\\Civil, Familia, Sucesiones",
+      "label": "Modelos — Civil, Familia, Sucesiones",
+      "default_category": "modelo_escrito",
+      "priority": 1,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\Modelos de Escritos\\Derechos reales",
+      "label": "Modelos — Derechos Reales",
+      "default_category": "modelo_escrito",
+      "priority": 1,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\Modelos de Escritos\\Convenio de Honorarios",
+      "label": "Modelos — Convenio de Honorarios",
+      "default_category": "modelo_escrito",
+      "priority": 1,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\Modelos de Escritos\\CD",
+      "label": "Modelos — Cartas Documento (CD)",
+      "default_category": "modelo_escrito",
+      "priority": 1,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\11_Concursos_y_Quiebras",
+      "label": "Concursos y Quiebras",
+      "default_category": "doctrina",
+      "priority": 2,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\14_Derecho_Registral",
+      "label": "Derecho Registral",
+      "default_category": "doctrina",
+      "priority": 2,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\20_Derecho_Comercial",
+      "label": "Derecho Comercial",
+      "default_category": "doctrina",
+      "priority": 2,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\Medicina legal y pericias",
+      "label": "Medicina Legal y Pericias",
+      "default_category": "doctrina",
+      "priority": 2,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\15_Practica_y_Metodologia_Juridica",
+      "label": "Práctica y Metodología Jurídica",
+      "default_category": "doctrina",
+      "priority": 2,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\12_Tecnologia_y_Prueba_Electronica",
+      "label": "Tecnología y Prueba Electrónica",
+      "default_category": "doctrina",
+      "priority": 2,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\10_Constitucional",
+      "label": "Derecho Constitucional",
+      "default_category": "doctrina",
+      "priority": 2,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\DERECHO\\Varios",
+      "label": "Derecho Varios",
+      "default_category": "doctrina",
+      "priority": 2,
+      "is_private_study": false,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\RECLAMOS DE TERCEROS",
+      "label": "Estudio — Reclamos de Terceros",
+      "default_category": "escrito_estudio",
+      "priority": 3,
+      "is_private_study": true,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\SUCESIONES",
+      "label": "Estudio — Sucesiones",
+      "default_category": "escrito_estudio",
+      "priority": 3,
+      "is_private_study": true,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\FAMILIA",
+      "label": "Estudio — Familia",
+      "default_category": "escrito_estudio",
+      "priority": 3,
+      "is_private_study": true,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\MEDIACIONES",
+      "label": "Estudio — Mediaciones",
+      "default_category": "escrito_estudio",
+      "priority": 3,
+      "is_private_study": true,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\CONTRATOS",
+      "label": "Estudio — Contratos",
+      "default_category": "escrito_estudio",
+      "priority": 3,
+      "is_private_study": true,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\CONSUMIDOR",
+      "label": "Estudio — Consumidor",
+      "default_category": "escrito_estudio",
+      "priority": 3,
+      "is_private_study": true,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\BANCOS",
+      "label": "Estudio — Bancos",
+      "default_category": "escrito_estudio",
+      "priority": 3,
+      "is_private_study": true,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\AMPARO",
+      "label": "Estudio — Amparo",
+      "default_category": "escrito_estudio",
+      "priority": 3,
+      "is_private_study": true,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\AMPAROS",
+      "label": "Estudio — Amparos",
+      "default_category": "escrito_estudio",
+      "priority": 3,
+      "is_private_study": true,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\DOCTRINA",
+      "label": "Estudio — Doctrina",
+      "default_category": "doctrina",
+      "priority": 3,
+      "is_private_study": true,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\JURISPRUDENCIA",
+      "label": "Estudio — Jurisprudencia",
+      "default_category": "jurisprudencia",
+      "priority": 3,
+      "is_private_study": true,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LEGISLACIÓN",
+      "label": "Estudio — Legislación",
+      "default_category": "legislacion",
+      "priority": 3,
+      "is_private_study": true,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\FORMULARIOS",
+      "label": "Estudio — Formularios",
+      "default_category": "modelo_escrito",
+      "priority": 3,
+      "is_private_study": true,
+      "enabled": true
+    },
+    {
+      "path": "C:\\Users\\Andres\\Desktop\\AAG\\ESTUDIO\\LIBROS\\BIBLIOGRAFÍA\\00_Revisar",
+      "label": "00_Revisar (Filtro Estricto)",
+      "default_category": "doctrina",
+      "priority": 4,
+      "is_private_study": false,
+      "filter_strict_civil": true,
+      "enabled": true
+    }
+  ],
+  "ingestion": {
+    "text_workers": 5,
+    "ocr_workers": 2,
+    "ocr_workers_turbo": 4,
+    "ocr_enabled": true,
+    "ocr_dpi": 140,
+    "ocr_pages_per_batch": 8,
+    "ocr_min_chars_per_page": 45,
+    "extract_archives": true,
+    "supported_extensions": [
+      ".pdf",
+      ".docx",
+      ".doc",
+      ".rtf",
+      ".txt",
+      ".md",
+      ".html",
+      ".htm",
+      ".pptx",
+      ".epub",
+      ".odt"
+    ],
+    "archive_extensions": [
+      ".zip",
+      ".rar",
+      ".7z"
+    ]
+  },
+  "semantic": {
+    "enabled": true,
+    "model_name": "minishlab/potion-multilingual-128M",
+    "chunk_chars": 1400,
+    "chunk_overlap": 220,
+    "batch_size": 128
+  }
+}

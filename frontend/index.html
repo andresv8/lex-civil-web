@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEX CIVIL AR — Encausamiento Procesal Civil, Daños, Seguros, Sucesiones y Biblioteca 100%</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">🏛</div>
+        <div>
+          <div class="brand-title">LEX CIVIL AR</div>
+          <div class="brand-sub">CABA (CPCCN) · PBA (CPCCBA)</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="chat">
+          <span class="nav-icon">💬</span>
+          <span>Chat Civil (Asistente)</span>
+        </button>
+        <button class="nav-item" data-view="map">
+          <span class="nav-icon">🗺</span>
+          <span>Mapas Procesales (8)</span>
+        </button>
+        <button class="nav-item" data-view="calculators">
+          <span class="nav-icon">🧮</span>
+          <span>Calculadoras Forenses (5)</span>
+        </button>
+        <button class="nav-item" data-view="cases">
+          <span class="nav-icon">📁</span>
+          <span>Mis Causas Reales</span>
+          <span class="nav-badge" id="badge-cases">0</span>
+        </button>
+        <button class="nav-item" data-view="search">
+          <span class="nav-icon">🔍</span>
+          <span>Biblioteca Total (100%)</span>
+        </button>
+        <button class="nav-item" data-view="drafter">
+          <span class="nav-icon">✍</span>
+          <span>Taller de Escritos y CD</span>
+        </button>
+        <button class="nav-item" data-view="precedents">
+          <span class="nav-icon">⚖</span>
+          <span>Fallos Señeros y Matriz</span>
+        </button>
+        <button class="nav-item" data-view="online">
+          <span class="nav-icon">🌐</span>
+          <span>Fuentes Oficiales Online</span>
+        </button>
+        <button class="nav-item" data-view="audit">
+          <span class="nav-icon">📊</span>
+          <span>Auditoría de Lectura</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-stats" id="sidebar-stats">
+        <div class="stat-mini">
+          <span class="stat-label">Libros / Docs leídos</span>
+          <strong id="stat-docs">—</strong>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-label">Páginas totales (OCR)</span>
+          <strong id="stat-pages">—</strong>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-label">Palabras indexadas</span>
+          <strong id="stat-words">—</strong>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-label">Búsqueda Semántica IA</span>
+          <strong id="stat-sem">—</strong>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-sm" id="btn-toggle-theme">☀ / 🌙 Cambiar Tema</button>
+        <button class="btn btn-gold btn-sm" id="btn-open-tray">
+          📌 Citas Recolectadas (<span id="tray-count">0</span>)
+        </button>
+        <button class="btn btn-danger btn-sm hidden" id="btn-logout">🔒 Cerrar Sesión</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- ==================== VIEW 0: CHAT CIVIL CONVERSACIONAL ==================== -->
+      <section class="view active" id="view-chat">
+        <header class="view-header">
+          <div>
+            <h1>💬 Chat Civil Inteligente (Sin Casilleros)</h1>
+            <p class="subtitle">Consultá estrategia CABA/PBA, daños, seguros, sucesiones, familia, consumidor o amparos; calculá art. 1746/intereses/plazos/honorarios o armá escritos exportables a Word (.docx).</p>
+          </div>
+          <div class="header-actions">
+            <select id="chat-case-select" title="Vincular opcionalmente a una causa existente">
+              <option value="">📁 Causa: Automática (detectar del chat)</option>
+            </select>
+            <button class="btn btn-sm btn-ghost" id="btn-chat-settings" title="Configurar IA opcional (Gemini / OpenAI / Ollama)">⚙️ Motor: <span id="chat-provider-badge">Local Offline</span></button>
+            <button class="btn btn-sm btn-ghost" id="btn-chat-clear">🗑 Nuevo Chat</button>
+          </div>
+        </header>
+
+        <div class="chat-shell card">
+          <div class="chat-quick-chips" id="chat-quick-chips">
+            <button class="chip-btn" data-prompt="¿Ya leíste toda mi biblioteca civil o cuánto falta de OCR?">📊 Estado de lectura 100%</button>
+            <button class="chip-btn" data-prompt="Choque en Lomas de Zamora (PBA), la aseguradora me ofrece poco y opone límite de póliza viejo. ¿Qué planteo con Barrios y Martínez c/ Boito?">🚗 Daños y Seguros PBA</button>
+            <button class="chip-btn" data-prompt="Calculá incapacidad sobreviniente art. 1746 (Vuotto, Méndez y Acciarri) para 38 años, ingreso $1.500.000 y 18% de incapacidad">🧮 Fórmula Art. 1746 CCCN</button>
+            <button class="chip-btn" data-prompt="¿Qué diferencia hay en la caducidad de instancia entre CABA (CPCCN) y PBA (art. 315 CPCCBA)?">⏱ Caducidad CABA vs. PBA</button>
+            <button class="chip-btn" data-prompt="Armame un borrador de carta documento de reclamo a aseguradora con art. 56 Ley 17.418">✍ Borrador Carta Documento</button>
+            <button class="chip-btn" data-prompt="Creame una causa nueva: Gómez c/ La Caja Seguros s/ Daños y Perjuicios en PBA, actora, $25.000.000">📁 Crear causa desde chat</button>
+          </div>
+
+          <div class="chat-messages" id="chat-messages"></div>
+
+          <form class="chat-input-bar" id="chat-form">
+            <textarea id="chat-input" rows="2" placeholder="Contame los hechos del caso, pedime una calculadora (1746, Barrios/Samudio, plazos, UMA/JUS), doctrina de tu biblioteca o un escrito... (Enter enviar · Shift+Enter nueva línea)"></textarea>
+            <button type="submit" class="btn btn-primary chat-send-btn" id="btn-chat-send">Enviar ➤</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 1: 8 MAPAS PROCESALES CIVILES ==================== -->
+      <section class="view" id="view-map">
+        <header class="view-header">
+          <div>
+            <h1>🗺 Mapas Procesales Civiles Interactivos (CABA vs. PBA)</h1>
+            <p class="subtitle">Elegí uno de los 8 recorridos procesales y hacé clic en cualquier etapa para ver normativa exacta, plazos fatales, táctica Actora vs. Demandada/Aseguradora, fallos señeros y cruce en vivo con tu biblioteca.</p>
+          </div>
+          <div class="jurisdiction-tabs" id="map-proc-tabs">
+            <button class="jur-tab active" data-map="danos_perjuicios">1. Daños y Perjuicios</button>
+            <button class="jur-tab" data-map="reclamo_terceros">2. Reclamo Terceros</button>
+            <button class="jur-tab" data-map="sucesiones">3. Sucesiones</button>
+            <button class="jur-tab" data-map="consumidor">4. Consumidor / Punitivo</button>
+            <button class="jur-tab" data-map="familia">5. Familia</button>
+            <button class="jur-tab" data-map="desalojo_reales">6. Desalojo y Reales</button>
+            <button class="jur-tab" data-map="ejecutivo_cautelares">7. Ejecutivo y Cautelares</button>
+            <button class="jur-tab" data-map="amparo_salud">8. Amparo de Salud</button>
+          </div>
+        </header>
+
+        <div class="map-meta-bar" id="map-meta-bar"></div>
+
+        <div class="map-workspace">
+          <div class="map-canvas-container" id="map-canvas-container">
+            <div class="map-toolbar">
+              <button class="btn btn-sm" id="map-zoom-in" title="Acercar">＋</button>
+              <button class="btn btn-sm" id="map-zoom-out" title="Alejar">－</button>
+              <button class="btn btn-sm" id="map-fit" title="Ajustar vista">⤢ Ajustar</button>
+              <span class="map-legend">
+                <span class="dot phase-inicio"></span>Inicio/Previa
+                <span class="dot phase-demanda"></span>Demanda/Cautelar
+                <span class="dot phase-defensa"></span>Defensa/Seguros
+                <span class="dot phase-prueba"></span>Prueba/Pericias
+                <span class="dot phase-sentencia"></span>Sentencia/DH
+                <span class="dot phase-recursos"></span>Recursos
+                <span class="dot phase-ejecucion"></span>Ejecución/Cobro
+              </span>
+            </div>
+            <div class="map-viewport" id="map-viewport">
+              <div class="map-stage" id="map-stage">
+                <svg class="map-edges-svg" id="map-edges-svg"></svg>
+                <div class="map-nodes-layer" id="map-nodes-layer"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="dossier-drawer" id="node-dossier">
+            <div class="empty-state">
+              <div class="empty-icon">🏛</div>
+              <h3>Seleccioná una etapa del mapa</h3>
+              <p>Hacé clic en cualquier nodo del flujograma para abrir su dossier práctico forense completo y los libros/modelos exactos de tu PC.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: 5 CALCULADORAS FORENSES CIVILES ==================== -->
+      <section class="view" id="view-calculators">
+        <header class="view-header">
+          <div>
+            <h1>🧮 Calculadoras Forenses Civiles Reales (5 Herramientas Exactas)</h1>
+            <p class="subtitle">Incapacidad Art. 1746 CCCN (Vuotto/Méndez/Acciarri + Balthazard), Intereses CABA/PBA (Samudio/Vera/Barrios), Prescripción y Caducidad, Plazos + Cargo de Gracia y Honorarios UMA/JUS.</p>
+          </div>
+          <div class="jurisdiction-tabs" id="calc-tabs">
+            <button class="jur-tab active" data-calc="incapacity">1. Incapacidad Art. 1746</button>
+            <button class="jur-tab" data-calc="interest">2. Intereses CABA vs. PBA</button>
+            <button class="jur-tab" data-calc="prescription">3. Prescripción y Caducidad</button>
+            <button class="jur-tab" data-calc="deadline">4. Plazos Procesales</button>
+            <button class="jur-tab" data-calc="fees">5. Honorarios UMA / JUS</button>
+          </div>
+        </header>
+
+        <!-- CALC 1: INCAPACIDAD 1746 -->
+        <div class="calc-pane card" id="calc-pane-incapacity">
+          <div class="card-title">1. Incapacidad Sobreviniente (Art. 1746 CCCN) — Vuotto, Méndez, Acciarri + Balthazard</div>
+          <div class="form-grid-3">
+            <label>Edad de la víctima al hecho *
+              <input type="number" id="c1-edad" value="35" min="1" max="85" />
+            </label>
+            <label>Ingreso mensual computable ($) *
+              <input type="number" id="c1-ingreso" value="1500000" min="1000" step="10000" />
+            </label>
+            <label>Incapacidad única (%) (si no usás Balthazard)
+              <input type="number" id="c1-inc" value="15" min="0" max="100" step="0.5" />
+            </label>
+            <label>Secuelas múltiples Balthazard (separadas por coma, ej: 15, 10)
+              <input type="text" id="c1-secuelas" placeholder="Ej: 15, 10 (dejar vacío para usar % único)" />
+            </label>
+            <label>% Referencia Daño Moral (sobre Méndez)
+              <input type="number" id="c1-moral" value="40" min="0" max="100" />
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="c1-sac" checked />
+              <span>Incluir SAC (13 sueldos/año)</span>
+            </label>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px;">
+            <button class="btn btn-primary" id="btn-run-c1">🧮 Calcular Vuotto / Méndez / Acciarri</button>
+            <button class="btn btn-gold hidden" id="btn-copy-c1">📋 Copiar Desglose para Demanda</button>
+          </div>
+          <div id="res-c1" class="calc-result"></div>
+        </div>
+
+        <!-- CALC 2: INTERESES CABA vs PBA -->
+        <div class="calc-pane card hidden" id="calc-pane-interest">
+          <div class="card-title">2. Intereses y Actualización Judicial (CABA Samudio vs. PBA Vera/Nidera/Barrios)</div>
+          <div class="form-grid-3">
+            <label>Capital histórico ($) *
+              <input type="number" id="c2-capital" value="10000000" min="1" step="50000" />
+            </label>
+            <label>Fecha del hecho / mora *
+              <input type="date" id="c2-inicio" value="2024-03-15" />
+            </label>
+            <label>Fecha de liquidación (hasta)
+              <input type="date" id="c2-fin" />
+            </label>
+            <label>Método jurisprudencial *
+              <select id="c2-metodo">
+                <option value="samudio_activa">CABA — Tasa Activa BNA (Plenario Samudio)</option>
+                <option value="doble_tasa_activa">CABA — Doble Tasa Activa BNA</option>
+                <option value="vera_nidera_bip">PBA — Tasa Pura 6% (Vera/Nidera) + Pasiva BIP</option>
+                <option value="barrios_scba">PBA — Doctrina SCBA Barrios (Índice + 6% anual)</option>
+              </select>
+            </label>
+            <label>TNA anual editable (%) (o tasa pura en Barrios)
+              <input type="number" id="c2-tasa" placeholder="Vacío = referencia automática" step="0.5" />
+            </label>
+            <label>Fecha valuación (Vera/Nidera) / Coef. Índice (Barrios, ej. 2.45)
+              <div style="display:flex;gap:6px;">
+                <input type="date" id="c2-val" title="Fecha valuación (Vera/Nidera)" />
+                <input type="number" id="c2-coef" value="2.20" step="0.05" min="1" title="Coeficiente IPC/CER/RIPTE para Barrios" />
+              </div>
+            </label>
+          </div>
+          <button class="btn btn-primary" id="btn-run-c2" style="margin-top:14px;">💹 Liquidar Intereses / Actualización</button>
+          <div id="res-c2" class="calc-result"></div>
+        </div>
+
+        <!-- CALC 3: PRESCRIPCIÓN Y CADUCIDAD -->
+        <div class="calc-pane card hidden" id="calc-pane-prescription">
+          <div class="card-title">3. Prescripción Civil, Daños, Seguros, Familia y Caducidad de Instancia</div>
+          <div class="form-grid-3">
+            <label>Tipo de acción civil *
+              <select id="c3-tipo">
+                <option value="danos_responsabilidad_civil">Responsabilidad Civil / Daños (3 años — art. 2561 CCCN)</option>
+                <option value="generico_contractual">Genérico / Contractual / Cobros (5 años — art. 2560 CCCN)</option>
+                <option value="seguros_ley_17418">Contrato de Seguro (1 año art. 58 Ley 17.418 vs. LDC)</option>
+                <option value="consumidor_sanciones_acciones">Acciones de Consumo (3 años — LDC + CCCN)</option>
+                <option value="compensacion_economica">Compensación Económica (CADUCIDAD 6 MESES — art. 442 CCCN!)</option>
+                <option value="vicios_redhibitorios">Vicios Redhibitorios (1 año — art. 2564 inc. a CCCN)</option>
+                <option value="nulidad_relativa">Nulidad Relativa / Simulación (2 años — art. 2562)</option>
+                <option value="alimentos_devengados">Alimentos Devengados (2 años — art. 2562 inc. c)</option>
+              </select>
+            </label>
+            <label>Fecha del hecho / exigibilidad / divorcio *
+              <input type="date" id="c3-fecha-hecho" value="2024-06-01" />
+            </label>
+            <label>Días de trámite Mediación Previa (art. 2542 + 20d)
+              <input type="number" id="c3-med-dias" value="0" min="0" max="365" />
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="c3-cd" />
+              <span>Hubo Carta Documento / interpelación (suspende 6m art. 2541)</span>
+            </label>
+            <label>Control Caducidad: Fecha último acto impulsorio útil (opcional)
+              <input type="date" id="c3-impulso" />
+            </label>
+            <label>Jurisdicción + Tipo de Proceso (Caducidad)
+              <div style="display:flex;gap:6px;">
+                <select id="c3-jur">
+                  <option value="PBA">PBA (Art. 315: con intimación 5d)</option>
+                  <option value="CABA_NACION">CABA/Nación (Art. 310: sin intimación)</option>
+                </select>
+                <select id="c3-proc">
+                  <option value="ordinario">Ordinario (6m)</option>
+                  <option value="sumario">Sumario / Sumarísimo / Cámara (3m)</option>
+                </select>
+              </div>
+            </label>
+          </div>
+          <button class="btn btn-primary" id="btn-run-c3" style="margin-top:14px;">⏳ Calcular Prescripción y Semáforo Caducidad</button>
+          <div id="res-c3" class="calc-result"></div>
+        </div>
+
+        <!-- CALC 4: PLAZOS PROCESALES -->
+        <div class="calc-pane card hidden" id="calc-pane-deadline">
+          <div class="card-title">4. Plazos Procesales Civiles (CPCCN y CPCCBA) + Cargo de Gracia</div>
+          <div class="form-grid-2">
+            <label>Fecha de notificación *
+              <input type="date" id="c4-start" />
+            </label>
+            <label>Cantidad de días *
+              <input type="number" id="c4-days" value="15" min="1" max="365" />
+            </label>
+            <label>Modo de cómputo
+              <select id="c4-mode">
+                <option value="habiles">Días Hábiles Judiciales</option>
+                <option value="corridos">Días Corridos (ej. CD 10d art. 1222 / art. 56 30d)</option>
+              </select>
+            </label>
+            <label>Jurisdicción (Cargo de Gracia)
+              <select id="c4-jur">
+                <option value="PBA">PBA — CPCCBA (4 hs de gracia hasta 12:00 hs)</option>
+                <option value="CABA_NACION">CABA / Nación — CPCCN (2 hs de gracia hasta 09:30 hs)</option>
+              </select>
+            </label>
+          </div>
+          <label class="checkbox-label" style="margin-top:4px;">
+            <input type="checkbox" id="c4-feria" checked />
+            <span>Descontar Feria Judicial de Enero</span>
+          </label>
+          <button class="btn btn-primary" id="btn-run-c4" style="margin-top:14px;">📅 Calcular Vencimiento y Cargo de Gracia</button>
+          <div id="res-c4" class="calc-result"></div>
+        </div>
+
+        <!-- CALC 5: HONORARIOS UMA / JUS -->
+        <div class="calc-pane card hidden" id="calc-pane-fees">
+          <div class="card-title">5. Honorarios Profesionales — Ley 14.967 PBA (JUS) y Ley 27.423 Nación (UMA)</div>
+          <div class="form-grid-3">
+            <label>Base regulatoria ($) *
+              <input type="number" id="c5-base" value="25000000" min="1000" step="100000" />
+            </label>
+            <label>Jurisdicción / Ley *
+              <select id="c5-jur">
+                <option value="PBA">PBA — Ley 14.967 (JUS + Aportes Ley 6716)</option>
+                <option value="CABA_NACION">CABA / Nación — Ley 27.423 (UMA)</option>
+              </select>
+            </label>
+            <label>Valor vigente JUS / UMA ($) (editable)
+              <input type="number" id="c5-unit" value="38500" min="100" step="100" />
+            </label>
+            <label>Tipo de proceso
+              <select id="c5-proc">
+                <option value="ordinario">Ordinario / Sumario (3 etapas)</option>
+                <option value="sucesorio">Sucesorio (art. 35 — 6% a 20% PBA)</option>
+                <option value="ejecutivo">Ejecutivo (2 etapas)</option>
+              </select>
+            </label>
+            <label>Etapas cumplidas / Totales
+              <div style="display:flex;gap:6px;">
+                <input type="number" id="c5-et-cum" value="3" min="1" max="3" />
+                <input type="number" id="c5-et-tot" value="3" min="1" max="3" />
+              </div>
+            </label>
+            <label>Carácter del patrocinio
+              <select id="c5-car">
+                <option value="ganador">Parte Ganadora / Común</option>
+                <option value="vencido">Parte Vencida (reducción orientativa)</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn btn-primary" id="btn-run-c5" style="margin-top:14px;">💼 Calcular Escala de Honorarios</button>
+          <div id="res-c5" class="calc-result"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: MIS CAUSAS REALES CIVILES ==================== -->
+      <section class="view" id="view-cases">
+        <header class="view-header">
+          <div>
+            <h1>📁 Encausador de Causas Reales Civiles</h1>
+            <p class="subtitle">Gestioná expedientes y reclamos con monto, aseguradora/póliza, mediador y semáforo automático de Prescripción y Caducidad de Instancia.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary" id="btn-new-case">＋ Nueva Causa / Reclamo</button>
+          </div>
+        </header>
+
+        <div class="cases-layout">
+          <div class="cases-list-col">
+            <div class="card">
+              <div class="card-title">Expedientes y Reclamos Activos</div>
+              <div id="cases-list" class="cases-list"></div>
+            </div>
+          </div>
+
+          <div class="case-roadmap-col" id="case-roadmap-panel">
+            <div class="empty-state card">
+              <div class="empty-icon">📁</div>
+              <h3>Seleccioná o creá una causa civil</h3>
+              <p>Al abrir una causa, verás el semáforo de prescripción y caducidad, los pasos siguientes del mapa procesal y la doctrina/modelos exactos de tu biblioteca.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: BUSCADOR BIBLIOTECA TOTAL ==================== -->
+      <section class="view" id="view-search">
+        <header class="view-header">
+          <div>
+            <h1>🔍 Buscador Profundo de tu Biblioteca Civil (100% Letra por Letra)</h1>
+            <p class="subtitle">Búsqueda híbrida (FTS5 exacto + Semántica ONNX local) sobre libros, doctrina, jurisprudencia, modelos y escritos. Cero citas inventadas.</p>
+          </div>
+        </header>
+
+        <div class="search-bar-box card">
+          <div class="search-input-row">
+            <input type="text" id="search-input" placeholder='Ej: "incapacidad sobreviniente" 1746, art 56 ley 17418, tracto abreviado, daño punitivo Irigoyen Testa, usucapión...' />
+            <select id="search-mode">
+              <option value="hybrid">Híbrida (Exacta + Semántica)</option>
+              <option value="lexical">Exacta / Frase Literal (FTS5)</option>
+              <option value="semantic">Conceptual / Semántica (IA)</option>
+            </select>
+            <button class="btn btn-primary" id="btn-run-search">Buscar</button>
+          </div>
+
+          <div class="search-filters-row">
+            <select id="filter-jur"><option value="ALL">Jurisdicción: Todas</option></select>
+            <select id="filter-cat"><option value="ALL">Tipo de Fuente: Todas</option></select>
+            <select id="filter-inst"><option value="ALL">Materia / Proceso: Todos</option></select>
+            <select id="filter-author"><option value="ALL">Autor: Todos</option></select>
+            <select id="filter-folder"><option value="ALL">Carpeta: Todas</option></select>
+            <select id="filter-origin">
+              <option value="ALL">Origen: Todos</option>
+              <option value="local">Mi PC (Local)</option>
+              <option value="archive">Comprimidos (.rar/.zip)</option>
+              <option value="online">Fuentes Online Guardadas</option>
+            </select>
+            <label class="checkbox-label" style="padding-top:0;font-size:0.78rem;">
+              <input type="checkbox" id="filter-exclude-private" />
+              <span>Ocultar causas privadas del Estudio</span>
+            </label>
+          </div>
+          <div class="search-meta-line" id="search-meta-line">Escribí una consulta o aplicá filtros para explorar toda tu biblioteca civil.</div>
+        </div>
+
+        <div id="search-results" class="search-results-grid"></div>
+      </section>
+
+      <!-- ==================== VIEW 5: TALLER DE ESCRITOS CIVILES Y CD ==================== -->
+      <section class="view" id="view-drafter">
+        <header class="view-header">
+          <div>
+            <h1>✍ Taller de Escritos Civiles, Cartas Documento y Exportador .docx</h1>
+            <p class="subtitle">Cargá en 1 clic cualquiera de tus 650+ modelos individuales (con acentos CP850 corregidos) o saltá directo al modelo dentro de libros compendio (sin índices) y exportá a Word forense.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-ghost" id="btn-save-draft">💾 Guardar Borrador</button>
+            <button class="btn btn-gold" id="btn-export-docx">📄 Exportar a Word (.docx)</button>
+          </div>
+        </header>
+
+        <div class="drafter-layout">
+          <div class="drafter-sidebar card">
+            <div class="card-title">Catálogo de Modelos Civiles y CD</div>
+            <div class="viewer-mode-group" style="width:100%;margin-bottom:8px;">
+              <button class="btn btn-sm active" id="tpl-tab-individual" data-tplkind="individual" style="flex:1;">📄 Escritos Sueltos (650+)</button>
+              <button class="btn btn-sm" id="tpl-tab-compendios" data-tplkind="compendios" style="flex:1;">📚 En Libros Compendio</button>
+            </div>
+            <div class="inline-search">
+              <input type="text" id="template-search-input" placeholder="Buscar escrito (ej. daños, sucesión, desalojo, alimentos, CD, amparo)..." />
+              <button class="btn btn-sm btn-primary" id="btn-search-templates">Ir</button>
+            </div>
+            <div id="templates-meta" class="muted" style="font-size:0.74rem;margin:6px 0;"></div>
+            <div id="templates-list" class="templates-list"></div>
+
+            <div class="card-title" style="margin-top:16px;">Borradores Guardados</div>
+            <div id="drafts-list" class="templates-list" style="max-height:180px;"></div>
+          </div>
+
+          <div class="drafter-editor-col card">
+            <div class="form-grid-3">
+              <label>Título / Sumario del Escrito
+                <input type="text" id="draft-title" placeholder="EJ: PROMUEVE DEMANDA DE DAÑOS Y PERJUICIOS — CITA EN GARANTÍA" />
+              </label>
+              <label>Vincular a Causa Real
+                <select id="draft-case-select"><option value="">(Sin causa vinculada)</option></select>
+              </label>
+              <label>Jurisdicción
+                <select id="draft-jur">
+                  <option value="PBA">Provincia de Buenos Aires (CPCCBA)</option>
+                  <option value="CABA_NACION">CABA / Nación (CPCCN)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="drafter-tools-bar">
+              <button class="btn btn-sm" id="btn-insert-header">🏛 Encabezado Civil</button>
+              <button class="btn btn-sm" id="btn-insert-garantia">🛡 Citación en Garantía (Art. 118)</button>
+              <button class="btn btn-sm" id="btn-insert-intereses">💹 Cláusula Barrios / Samudio</button>
+              <button class="btn btn-sm" id="btn-insert-citations">📌 Insertar Citas Recolectadas</button>
+              <button class="btn btn-sm" id="btn-insert-ref">⚖ Reserva Caso Federal</button>
+              <button class="btn btn-sm" id="btn-insert-petitorio">📋 Petitorio</button>
+            </div>
+
+            <textarea id="draft-body" class="draft-textarea" placeholder="Seleccioná un modelo de tu biblioteca a la izquierda o redactá tu demanda / carta documento aquí..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 6: FALLOS SEÑEROS Y MATRIZ CABA vs PBA ==================== -->
+      <section class="view" id="view-precedents">
+        <header class="view-header">
+          <div>
+            <h1>⚖ Banco de 36 Fallos Señeros Civiles y Matriz CABA vs. PBA</h1>
+            <p class="subtitle">Precedentes esenciales verificados de CSJN, SCBA, CNCiv y CNCom, más matriz comparada de 15 institutos críticos entre CPCCN y CPCCBA.</p>
+          </div>
+          <div class="inline-search" style="width:340px;">
+            <input type="text" id="precedent-filter" placeholder="Filtrar fallo o tema (ej. Barrios, Samudio, Grippo, ADDUC, Flores)..." />
+          </div>
+        </header>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-title">Matriz Comparada Forense — CABA / Nación (CPCCN) vs. Provincia de Buenos Aires (CPCCBA)</div>
+          <div class="table-wrap">
+            <table class="data-table" id="comparative-table">
+              <thead>
+                <tr>
+                  <th style="width:24%;">Instituto / Problema Procesal</th>
+                  <th style="width:38%;">CABA / Nación (CPCCN)</th>
+                  <th style="width:38%;">Provincia de Buenos Aires (CPCCBA)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-title" style="margin-bottom:10px;">Fallos Reales Verificados (clic en "Cruzar con mi Biblioteca" para buscarlos en tus libros)</div>
+        <div id="precedents-grid" class="precedents-grid"></div>
+      </section>
+
+      <!-- ==================== VIEW 7: FUENTES OFICIALES ONLINE ==================== -->
+      <section class="view" id="view-online">
+        <header class="view-header">
+          <div>
+            <h1>🌐 Fuentes Jurídicas Civiles Oficiales Online (Argentina)</h1>
+            <p class="subtitle">Consultá SAIJ en vivo, abrí InfoLEG, CSJN, JUBA SCBA, Portal SCBA/MEV (JUS), PJN (UMA) y SSN, e importá cualquier norma o fallo a tu base local con trazabilidad.</p>
+          </div>
+        </header>
+
+        <div class="online-grid">
+          <div class="card">
+            <div class="card-title">Búsqueda en Vivo (SAIJ + Portales Oficiales)</div>
+            <div class="search-input-row">
+              <input type="text" id="online-query" placeholder="Ej: Barrios SCBA 23928, art 1746 CCCN, limite cobertura SSN, ADDUC..." />
+              <select id="online-type">
+                <option value="jurisprudencia">Jurisprudencia</option>
+                <option value="legislacion">Legislación</option>
+                <option value="doctrina">Doctrina</option>
+                <option value="todos">Todos</option>
+              </select>
+              <button class="btn btn-primary" id="btn-online-search">Consultar</button>
+            </div>
+            <div id="online-results" style="margin-top:16px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Importar URL Oficial a Mi Base Local</div>
+            <p class="muted" style="font-size:0.86rem;margin-bottom:12px;">
+              Pegá cualquier URL pública (PDF o HTML de InfoLEG, SAIJ, CSJN, SCBA, SSN). Se guarda en <code>data/fuentes_online/</code> y queda indexada como <strong>Origen: Online</strong>.
+            </p>
+            <label>URL Pública Oficial (http/https)
+              <input type="url" id="import-url" placeholder="https://..." />
+            </label>
+            <label style="margin-top:10px;">Título Descriptivo
+              <input type="text" id="import-title" placeholder="Ej: SCBA - Barrios c/ Lascano (2024)" />
+            </label>
+            <label style="margin-top:10px;">Categoría
+              <select id="import-cat">
+                <option value="jurisprudencia">Jurisprudencia</option>
+                <option value="legislacion">Legislación</option>
+                <option value="doctrina">Doctrina</option>
+              </select>
+            </label>
+            <button class="btn btn-gold" id="btn-import-url" style="margin-top:14px;width:100%;">⬇ Descargar e Indexar en Mi Base</button>
+            <div id="import-status" class="calc-result"></div>
+
+            <div class="card-title" style="margin-top:22px;">Portales Oficiales Civiles y Seguros</div>
+            <div id="official-portals-list" class="portals-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 8: AUDITORÍA DE LECTURA 100% ==================== -->
+      <section class="view" id="view-audit">
+        <header class="view-header">
+          <div>
+            <h1>📊 Auditoría de Lectura Exhaustiva (2 Pasadas · 100% Cobertura)</h1>
+            <p class="subtitle">Control total de archivos únicos, páginas nativas, OCR hechos/pendientes, flag privado del estudio (<code>is_private_study</code>) y vectores ONNX. Tus carpetas originales siempre en SOLO LECTURA.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-ghost" id="btn-refresh-audit">🔄 Actualizar</button>
+            <button class="btn btn-primary" id="btn-launch-pass1">⚡ Pasada 1 (Nativo + Vectores)</button>
+            <button class="btn btn-gold" id="btn-launch-ocr-light">👁 Pasada 2 OCR (2w Liviano)</button>
+            <button class="btn btn-danger" id="btn-launch-ocr-turbo">🚀 OCR Nocturno (4w Turbo)</button>
+            <button class="btn btn-ghost" id="btn-launch-vectors">🧠 Reconstruir Vectores IA</button>
+          </div>
+        </header>
+
+        <div class="kpi-grid" id="audit-kpis"></div>
+
+        <div class="audit-two-col">
+          <div class="card">
+            <div class="card-title">Cobertura por Carpeta de Tu Biblioteca Civil</div>
+            <div class="table-wrap">
+              <table class="data-table" id="audit-folders-table">
+                <thead>
+                  <tr>
+                    <th>Carpeta</th>
+                    <th>Priv.</th>
+                    <th>Arch.</th>
+                    <th>Leídos</th>
+                    <th>Páginas</th>
+                    <th>OCR</th>
+                    <th>Pend. OCR</th>
+                    <th>GB</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Monitor en Vivo y Log del Motor</div>
+            <div id="audit-hw-box" class="hw-box"></div>
+            <pre id="audit-log-box" class="log-box">Esperando actividad del motor...</pre>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <div class="card-title">Registro Transparente de Excepciones / Archivos con Error</div>
+          <div class="table-wrap">
+            <table class="data-table" id="audit-errors-table">
+              <thead>
+                <tr>
+                  <th>Archivo</th>
+                  <th>Carpeta</th>
+                  <th>Motivo Técnico Exacto</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL VISOR PDF INTERACTIVO (FULLSCREEN + BÚSQUEDA INTERNA) ==================== -->
+  <div class="modal-backdrop hidden" id="viewer-modal">
+    <div class="modal-panel modal-xl" id="viewer-modal-panel">
+      <div class="modal-header viewer-header-bar">
+        <div class="viewer-title-block">
+          <h2 id="viewer-title">Documento</h2>
+          <div class="viewer-meta" id="viewer-meta"></div>
+        </div>
+        <div class="viewer-controls">
+          <div class="viewer-mode-group" title="Modo de visualización">
+            <button class="btn btn-sm active" id="viewer-mode-split" data-vmode="split">◫ Dividido</button>
+            <button class="btn btn-sm" id="viewer-mode-pdf" data-vmode="pdf">📄 Solo PDF</button>
+            <button class="btn btn-sm" id="viewer-mode-text" data-vmode="text">📝 Solo Texto</button>
+          </div>
+          <button class="btn btn-sm" id="viewer-prev-page" title="Página anterior (←)">◀</button>
+          <span class="page-indicator">Pág. <input type="number" id="viewer-page-input" min="1" value="1" /> / <span id="viewer-total-pages">1</span></span>
+          <button class="btn btn-sm" id="viewer-next-page" title="Página siguiente (→)">▶</button>
+          <button class="btn btn-sm" id="viewer-zoom-out" title="Alejar PDF">🔍−</button>
+          <span class="pill" id="viewer-zoom-label">100%</span>
+          <button class="btn btn-sm" id="viewer-zoom-in" title="Acercar PDF">🔍＋</button>
+          <button class="btn btn-sm btn-primary" id="viewer-fullscreen" title="Pantalla completa">⛶ Pantalla Completa</button>
+          <button class="btn btn-sm" id="viewer-open-tab" title="Abrir PDF en pestaña nueva">↗ Nueva Pestaña</button>
+          <button class="btn btn-sm btn-gold" id="viewer-add-citation">📌 + Citar</button>
+          <button class="btn btn-sm" id="viewer-copy-citation">📋 Copiar</button>
+          <button class="btn btn-sm" id="viewer-ask-chat" title="Enviar extracto al Chat Civil">💬 Al Chat</button>
+          <button class="btn btn-sm btn-ghost" id="viewer-close">✕</button>
+        </div>
+      </div>
+
+      <div class="viewer-search-bar">
+        <div class="viewer-search-input-wrap">
+          <span>🔎</span>
+          <input type="text" id="viewer-in-doc-search" placeholder="Buscar dentro de TODO el libro / PDF (Ctrl+F) — funciona incluso en páginas OCR..." />
+          <button class="btn btn-sm btn-primary" id="viewer-in-doc-btn">Buscar en Libro</button>
+          <button class="btn btn-sm btn-ghost hidden" id="viewer-in-doc-clear">✕</button>
+        </div>
+        <div class="viewer-search-nav hidden" id="viewer-search-nav">
+          <span class="pill pill-gold" id="viewer-search-count">0 coincidencias</span>
+          <button class="btn btn-sm" id="viewer-match-prev">◀ Ant.</button>
+          <button class="btn btn-sm" id="viewer-match-next">Sig. ▶</button>
+          <button class="btn btn-sm btn-ghost" id="viewer-toggle-matches">📑 Ver Lista</button>
+        </div>
+      </div>
+
+      <div class="viewer-body-wrap">
+        <aside class="viewer-matches-drawer hidden" id="viewer-matches-drawer">
+          <div class="pane-label">
+            <span>Coincidencias en el libro</span>
+            <button class="btn btn-sm btn-ghost" id="viewer-close-matches">✕</button>
+          </div>
+          <div id="viewer-matches-list" class="viewer-matches-list"></div>
+        </aside>
+
+        <div class="viewer-split" id="viewer-split">
+          <div class="viewer-text-pane" id="viewer-text-pane">
+            <div class="pane-label">
+              <span>Texto Extraído Verbatim <span id="viewer-method-badge" class="pill"></span></span>
+              <span style="display:flex;gap:4px;align-items:center;">
+                <button class="btn btn-sm btn-ghost" id="viewer-font-down" title="Achicar texto">A−</button>
+                <button class="btn btn-sm btn-ghost" id="viewer-font-up" title="Agrandar texto">A＋</button>
+              </span>
+            </div>
+            <div id="viewer-text-content" class="viewer-text-content"></div>
+          </div>
+          <div class="viewer-pdf-pane" id="viewer-pdf-pane">
+            <div class="pane-label">
+              <span>Documento Original (PDF en página exacta)</span>
+              <span class="muted" style="font-size:0.74rem;">Usá ⛶ Pantalla Completa o ↗ Nueva Pestaña</span>
+            </div>
+            <iframe id="viewer-pdf-frame" class="viewer-pdf-frame" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CONFIGURACIÓN IA DEL CHAT ==================== -->
+  <div class="modal-backdrop hidden" id="chat-settings-modal">
+    <div class="modal-panel modal-md">
+      <div class="modal-header">
+        <h2>⚙️ Motor del Chat Civil (Local Offline o IA Conectada)</h2>
+        <button class="btn btn-sm btn-ghost" id="chat-settings-close">✕</button>
+      </div>
+      <form id="chat-settings-form" class="modal-body">
+        <p class="muted" style="margin-bottom:12px;">
+          Por defecto corre <strong>100% Local Offline</strong>. Si conectás Google Gemini API, OpenAI u Ollama local, usará hasta <strong>8.192 tokens</strong> y <strong>120s timeout</strong> inyectando únicamente extractos verificados de tu biblioteca.
+        </p>
+        <div class="form-grid-2">
+          <label>Proveedor de Motor
+            <select id="cs-provider">
+              <option value="offline">Local Offline (Sin API · 100% Privado)</option>
+              <option value="gemini">Google Gemini API (RAG estricto)</option>
+              <option value="openai">OpenAI API (RAG estricto)</option>
+              <option value="ollama">Ollama Local (LLM en tu PC)</option>
+            </select>
+          </label>
+          <label>Modelo (Gemini / OpenAI)
+            <input type="text" id="cs-model" placeholder="Ej: gemini-2.5-flash o gpt-4o-mini" />
+          </label>
+          <label>API Key (solo Gemini u OpenAI)
+            <input type="password" id="cs-apikey" placeholder="Se guarda únicamente en tu SQLite local" />
+          </label>
+          <label>Modelo Ollama Local
+            <input type="text" id="cs-ollama-model" placeholder="Ej: llama3.1:8b" />
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="chat-settings-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Configuración</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL NUEVA / EDITAR CAUSA CIVIL ==================== -->
+  <div class="modal-backdrop hidden" id="case-modal">
+    <div class="modal-panel modal-md">
+      <div class="modal-header">
+        <h2 id="case-modal-title">Nueva Causa / Reclamo Civil</h2>
+        <button class="btn btn-sm btn-ghost" id="case-modal-close">✕</button>
+      </div>
+      <form id="case-form" class="modal-body">
+        <input type="hidden" id="cf-id" />
+        <div class="form-grid-2">
+          <label>Carátula *
+            <input type="text" id="cf-caratula" required placeholder="Ej: Gómez, Juan c/ Pérez y La Caja s/ Daños y Perjuicios" />
+          </label>
+          <label>N° Expediente / Siniestro
+            <input type="text" id="cf-num" placeholder="Ej: LM-12345-2026 / CIV 45120/2025" />
+          </label>
+          <label>Jurisdicción *
+            <select id="cf-jur">
+              <option value="PBA">Provincia de Buenos Aires (CPCCBA)</option>
+              <option value="CABA_NACION">CABA / Nación (CPCCN)</option>
+            </select>
+          </label>
+          <label>Tipo de Proceso *
+            <select id="cf-proc">
+              <option value="danos_perjuicios">Daños y Perjuicios</option>
+              <option value="reclamo_terceros">Reclamo de Terceros (Seguros)</option>
+              <option value="sucesiones">Sucesiones</option>
+              <option value="consumidor">Consumidor y Daño Punitivo</option>
+              <option value="familia">Familia (Alimentos / Divorcio)</option>
+              <option value="desalojo_reales">Desalojo y Derechos Reales</option>
+              <option value="ejecutivo_cautelares">Ejecutivo y Cautelares</option>
+              <option value="amparo_salud">Amparo de Salud</option>
+            </select>
+          </label>
+          <label>Rol Procesal *
+            <select id="cf-role">
+              <option value="actora">Actora / Reclamante / Heredero</option>
+              <option value="demandada">Demandada</option>
+              <option value="citada_garantia">Citada en Garantía (Aseguradora)</option>
+            </select>
+          </label>
+          <label>Juzgado / Tribunal
+            <input type="text" id="cf-court" placeholder="Ej: Juzgado Civil y Comercial N° 4 Lomas de Zamora" />
+          </label>
+          <label>Objeto / Rubros Principales
+            <input type="text" id="cf-objeto" placeholder="Ej: Accidente de tránsito con lesiones (18% inc.)" />
+          </label>
+          <label>Monto Reclamado ($)
+            <input type="number" id="cf-monto" value="0" min="0" step="10000" />
+          </label>
+          <label>Aseguradora / Obra Social / Prepaga
+            <input type="text" id="cf-aseg" placeholder="Ej: Federación Patronal / La Caja / OSDE" />
+          </label>
+          <label>Póliza / N° Siniestro
+            <input type="text" id="cf-poliza" placeholder="Ej: Póliza 452100 · Sin. 88912" />
+          </label>
+          <label>Mediador / Consejero de Familia
+            <input type="text" id="cf-mediador" placeholder="Ej: Dra. María López (Mat. 1234)" />
+          </label>
+          <label>Etapa Procesal Actual
+            <select id="cf-stage"></select>
+          </label>
+          <label>Fecha del Hecho / Exigibilidad (Prescripción)
+            <input type="date" id="cf-fecha-hecho" />
+          </label>
+          <label>Fecha Mediación / Etapa Previa
+            <input type="date" id="cf-fecha-med" />
+          </label>
+          <label>Fecha Último Impulso Útil (Caducidad)
+            <input type="date" id="cf-fecha-imp" />
+          </label>
+          <label>Tipo de Caducidad
+            <select id="cf-cad-tipo">
+              <option value="ordinario">Ordinario (6 meses)</option>
+              <option value="sumario">Sumario / Sumarísimo / Cámara (3 meses)</option>
+            </select>
+          </label>
+        </div>
+        <label style="margin-top:10px;">Resumen de Hechos y Prueba Clave
+          <textarea id="cf-hechos" rows="3" placeholder="Ej: Embistente desde atrás en Av. Hipólito Yrigoyen, fractura de clavícula, historia clínica Hospital Gandulfo..."></textarea>
+        </label>
+        <label style="margin-top:10px;">Notas Estratégicas Propias
+          <textarea id="cf-notas" rows="2" placeholder="Oferta de aseguradora, testigos clave, teléfonos..."></textarea>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="case-modal-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Causa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL BANCO DE CITAS RECOLECTADAS ==================== -->
+  <div class="modal-backdrop hidden" id="tray-modal">
+    <div class="modal-panel modal-md">
+      <div class="modal-header">
+        <h2>📌 Banco de Citas Verificadas Recolectadas</h2>
+        <button class="btn btn-sm btn-ghost" id="tray-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" style="margin-bottom:12px;">Todas estas citas tienen archivo + página real o fallo verificado. Insertalas con 1 clic en el Taller de Escritos.</p>
+        <div id="tray-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="tray-clear">Vaciar Banco</button>
+        <button class="btn btn-gold" id="tray-go-drafter">✍ Ir al Taller de Escritos</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
